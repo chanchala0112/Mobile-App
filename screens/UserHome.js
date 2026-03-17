@@ -127,7 +127,7 @@ export default function HomeScreen({ navigation }) {
           <TouchableOpacity
             style={styles.categoryCard}
             onPress={() =>
-              navigation.navigate("CategoryItems", { category: "Scaffolding" })
+              navigation.navigate("Subcategories", { category: "Scaffolding" })
             }
           >
             <View style={styles.iconBox}>
@@ -138,7 +138,7 @@ export default function HomeScreen({ navigation }) {
 
           <TouchableOpacity
             style={styles.categoryCard}
-            onPress={() => navigation.navigate("CategoryItems", { category: "Tools" })}
+            onPress={() => navigation.navigate("Subcategories", { category: "Tools" })}
           >
             <View style={styles.iconBox}>
               <Text style={styles.iconText}>🛠️🔩</Text>
@@ -148,7 +148,7 @@ export default function HomeScreen({ navigation }) {
 
           <TouchableOpacity
             style={styles.categoryCard}
-            onPress={() => navigation.navigate("CategoryItems", { category: "Machinery" })}
+            onPress={() => navigation.navigate("Subcategories", { category: "Machinery" })}
           >
             <View style={styles.iconBox}>
               <Text style={styles.iconText}>⚙️</Text>
@@ -158,7 +158,7 @@ export default function HomeScreen({ navigation }) {
 
           <TouchableOpacity
             style={styles.categoryCard}
-            onPress={() => navigation.navigate("CategoryItems", { category: "Packages" })}
+            onPress={() => navigation.navigate("Subcategories", { category: "Packages" })}
           >
             <View style={styles.iconBox}>
               <Text style={styles.iconText}>📦</Text>
@@ -168,7 +168,7 @@ export default function HomeScreen({ navigation }) {
 
           <TouchableOpacity
             style={styles.categoryCard}
-            onPress={() => navigation.navigate("CategoryItems", { category: "Boards" })}
+            onPress={() => navigation.navigate("Subcategories", { category: "Boards" })}
           >
             <View style={styles.iconBox}>
               <Text style={styles.iconText}>🪵</Text>

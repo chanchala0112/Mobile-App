@@ -11,11 +11,12 @@ export default function CategoriesScreen({ navigation }) {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const categoriesRef = collection(db, "categories");
+        const categoriesRef = collection(db, "Catergories");
         const snapshot = await getDocs(categoriesRef);
         const cats = snapshot.docs.map(doc => ({
           id: doc.id,
-          ...doc.data()
+          name: doc.id,
+          subcategories: doc.data()[doc.id] || []
         }));
         setCategories(cats);
       } catch (error) {

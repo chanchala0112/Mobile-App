@@ -17,6 +17,7 @@ import ItemDetails from "./screens/ItemDetails";
 import CategoryItems from "./screens/CategoryItems";
 import CategoriesScreen from "./screens/CategoriesScreen";
 import AllCategories from "./screens/AllCategories";
+import SubcategoriesScreen from "./screens/SubcategoriesScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -38,6 +39,7 @@ export default function App() {
         <Stack.Screen name="CategoryItems" component={CategoryItems} options={{ headerShown: false }}/>
         <Stack.Screen name="Categories" component={CategoriesScreen} options={{ headerShown: false }}/>
         <Stack.Screen name="AllCategories" component={AllCategories} options={{ headerShown: false }}/>
+        <Stack.Screen name="Subcategories" component={SubcategoriesScreen} options={{ headerShown: false }}/>
       </Stack.Navigator>
     </NavigationContainer>
   );
