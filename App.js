@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 
 import LoginScreen from './screens/LoginScreen';
 import WorkerDashboard from './screens/WorkerDashboard';
@@ -12,6 +13,10 @@ import UserHome from './screens/UserHome';
 import AdminHome from './screens/AdminHome';
 import SignupScreen from "./screens/SignupScreen";
 import ForgotPassword from "./screens/ForgotPassword";
+import ItemDetails from "./screens/ItemDetails";
+import CategoryItems from "./screens/CategoryItems";
+import CategoriesScreen from "./screens/CategoriesScreen";
+import AllCategories from "./screens/AllCategories";
 
 const Stack = createNativeStackNavigator();
 
@@ -20,15 +25,19 @@ export default function App() {
     <NavigationContainer>
       <Stack.Navigator initialRouteName="Splash">
         <Stack.Screen name="Splash" component={SplashScreen} options={{headerShown:false}} />
-        <Stack.Screen name="Login" component={LoginScreen} />
-        <Stack.Screen name="Worker" component={WorkerDashboard} />
-        <Stack.Screen name="Supervisor" component={SupervisorDashboard} />
-        <Stack.Screen name="Inspection" component={InspectionScreen} />
-        <Stack.Screen name="Report" component={ReportScreen} />
-        <Stack.Screen name="UserHome" component={UserHome}/>
-        <Stack.Screen name="AdminHome" component={AdminHome}/>
-        <Stack.Screen name="Signup" component={SignupScreen}/>
-        <Stack.Screen name="ForgotPassword" component={ForgotPassword}/>
+        <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }}/>
+        <Stack.Screen name="Worker" component={WorkerDashboard} options={{ headerShown: false }}/>
+        <Stack.Screen name="Supervisor" component={SupervisorDashboard} options={{ headerShown: false }}/>
+        <Stack.Screen name="Inspection" component={InspectionScreen} options={{ headerShown: false }}/>
+        <Stack.Screen name="Report" component={ReportScreen} options={{ headerShown: false }}/>
+        <Stack.Screen name="UserHome" component={UserHome} options={{ headerShown: false }}/>
+        <Stack.Screen name="AdminHome" component={AdminHome} options={{ headerShown: false }}/>
+        <Stack.Screen name="Signup" component={SignupScreen} options={{ headerShown: false }}/>
+        <Stack.Screen name="ForgotPassword" component={ForgotPassword} options={{ headerShown: false }}/>
+        <Stack.Screen name="ItemDetails" component={ItemDetails} options={{ headerShown: false }}/>
+        <Stack.Screen name="CategoryItems" component={CategoryItems} options={{ headerShown: false }}/>
+        <Stack.Screen name="Categories" component={CategoriesScreen} options={{ headerShown: false }}/>
+        <Stack.Screen name="AllCategories" component={AllCategories} options={{ headerShown: false }}/>
       </Stack.Navigator>
     </NavigationContainer>
   );

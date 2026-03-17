@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { auth } from "../firebaseConfig"; // path check කරන්න
+import { signInWithEmailAndPassword } from "firebase/auth";
 import {
   View,
   Text,
@@ -19,26 +21,30 @@ export default function LoginScreen({ navigation }) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false); // <-- toggle state
 
-  const handleLogin = () => {
-    if(password.length < 8){
-      Alert.alert("Error","Password must be at least 8 characters");
-      return;
-    }
+  const handleLogin = async () => {
+  if(password.length < 8){
+    Alert.alert("Error","Password must be at least 8 characters");
+    return;
+  }
 
-    // ADMIN LOGIN
-    if(username === "admin@gmail.com" && password === "Admin@123"){
+  try {
+    // Firebase login
+    const userCredential = await signInWithEmailAndPassword(auth, username, password);
+    const user = userCredential.user;
+
+    // Optional: admin check based on email
+    if(user.email === "admin@gmail.com"){
       navigation.navigate("AdminHome");
       return;
-    }
-
-    // USER LOGIN
-    if(username !== "" && password !== ""){
+    } else {
       navigation.navigate("UserHome");
       return;
     }
 
-    Alert.alert("Error","Please enter valid details");
-  };
+  } catch (error) {
+    Alert.alert("Error", error.message);
+  }
+};
 
   return (
     <KeyboardAvoidingView

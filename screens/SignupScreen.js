@@ -11,6 +11,9 @@ import {
   Platform
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { auth, db } from "../firebaseConfig"; 
+import { createUserWithEmailAndPassword } from "firebase/auth";  
+import { doc, setDoc } from "firebase/firestore";
 
 export default function SignupScreen({ navigation }) {
 
@@ -25,7 +28,7 @@ export default function SignupScreen({ navigation }) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const handleSignup = () => {
+  const handleSignup = async () => {
     if(!name || !email || !phone || !address || !district || !password || !confirmPassword){
       Alert.alert("Error","Please fill all fields");
       return;
@@ -47,8 +50,25 @@ export default function SignupScreen({ navigation }) {
       return;
     }
 
-    Alert.alert("Success","Account Created Successfully");
-    navigation.navigate("Login");
+    try {
+      // Firebase Auth: create user
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      // Firestore: save extra info
+      await setDoc(doc(db, "users", user.uid), {
+        name: name,
+        email: email,
+        phone: phone,
+        address: address,
+        district: district
+      });
+
+      Alert.alert("Success","Account Created Successfully");
+      navigation.navigate("Login");
+    } catch (error) {
+      Alert.alert("Error", error.message);
+    }
   }
 
   return (
@@ -98,7 +118,6 @@ export default function SignupScreen({ navigation }) {
           onChangeText={setDistrict}
         />
 
-        {/* Password field */}
         <View style={styles.passwordContainer}>
           <TextInput
             placeholder="Password"
@@ -109,15 +128,10 @@ export default function SignupScreen({ navigation }) {
             maxLength={8}
           />
           <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={styles.eyeButton}>
-            <Ionicons 
-              name={showPassword ? "eye" : "eye-off"} 
-              size={24} 
-              color={showPassword ? "#8d8c8a" : "#8d8c8a"} // Orange if visible
-            />
+            <Ionicons name={showPassword ? "eye" : "eye-off"} size={24} color="#555" />
           </TouchableOpacity>
         </View>
 
-        {/* Confirm Password field */}
         <View style={styles.passwordContainer}>
           <TextInput
             placeholder="Confirm Password"
@@ -128,11 +142,7 @@ export default function SignupScreen({ navigation }) {
             maxLength={8}
           />
           <TouchableOpacity onPress={() => setShowConfirmPassword(!showConfirmPassword)} style={styles.eyeButton}>
-            <Ionicons 
-              name={showConfirmPassword ? "eye" : "eye-off"} 
-              size={24} 
-              color={showConfirmPassword ? "#8d8c8a" : "#8d8c8a"} 
-            />
+            <Ionicons name={showConfirmPassword ? "eye" : "eye-off"} size={24} color="#555" />
           </TouchableOpacity>
         </View>
 
@@ -157,58 +167,12 @@ const styles = StyleSheet.create({
     padding:20,
     backgroundColor:"#fff"
   },
-
-  title:{
-    fontSize:22,
-    fontWeight:"bold",
-    marginBottom:20
-  },
-
-  input:{
-    width:"100%",
-    backgroundColor:"#f1f1f1",
-    padding:15,
-    borderRadius:10,
-    marginBottom:15
-  },
-
-  passwordContainer:{
-    flexDirection:"row",
-    alignItems:"center",
-    width:"100%",
-    backgroundColor:"#f1f1f1",
-    borderRadius:10,
-    paddingHorizontal:10,
-    marginBottom:15
-  },
-
-  passwordInput:{
-    flex:1,
-    paddingVertical:15,
-    paddingHorizontal:0
-  },
-
-  eyeButton:{
-    padding:5
-  },
-
-  button:{
-    backgroundColor:"#f7931e",
-    padding:15,
-    width:"100%",
-    borderRadius:30,
-    alignItems:"center",
-    marginTop:10
-  },
-
-  buttonText:{
-    color:"#fff",
-    fontWeight:"bold",
-    fontSize:16
-  },
-
-  link:{
-    marginTop:15,
-    color:"#555"
-  }
+  title:{ fontSize:22, fontWeight:"bold", marginBottom:20 },
+  input:{ width:"100%", backgroundColor:"#f1f1f1", padding:15, borderRadius:10, marginBottom:15 },
+  passwordContainer:{ flexDirection:"row", alignItems:"center", width:"100%", backgroundColor:"#f1f1f1", borderRadius:10, paddingHorizontal:10, marginBottom:15 },
+  passwordInput:{ flex:1, paddingVertical:15, paddingHorizontal:0 },
+  eyeButton:{ padding:5 },
+  button:{ backgroundColor:"#f7931e", padding:15, width:"100%", borderRadius:30, alignItems:"center", marginTop:10 },
+  buttonText:{ color:"#fff", fontWeight:"bold", fontSize:16 },
+  link:{ marginTop:15, color:"#555" }
 });
